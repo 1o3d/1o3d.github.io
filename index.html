@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Arghya Ghosh — backend-focused early-career software engineer building with Python, Django, JavaScript, and SQL.">
+<link rel="icon" href="data:,">
+<title>Arghya Ghosh — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f6f7f9; --surface:#ffffff; --surface2:#eef1f7; --ink:#111827; --muted:#5b6577;
+  --line:#dde2ec; --blue:#1e4fd8; --blue-ink:#173fae; --blue-soft:#e3ebff;
+  --teal:#0f766e; --amber:#b45309; --code-bg:#0e1730; --code-ink:#dbe6ff;
+  --shadow:0 18px 45px rgba(17,24,39,.10); --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a0f1e; --surface:#111a30; --surface2:#16223d; --ink:#edf1fa; --muted:#a7b2c8;
+    --line:#263453; --blue:#7ea2ff; --blue-ink:#a9c0ff; --blue-soft:#1b2c57;
+    --teal:#5eead4; --amber:#fbbf24; --code-bg:#070d1d; --code-ink:#dbe6ff;
+    --shadow:0 18px 45px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.6;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+/* Nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;min-height:64px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:"Libre Franklin",sans-serif;font-weight:800;letter-spacing:-.02em}
+.mark{width:36px;height:36px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+@media (prefers-color-scheme:dark){.mark{color:#0a0f1e}}
+.nav nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+.nav nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;padding:9px 12px;border-radius:9px;min-height:40px;display:inline-flex;align-items:center}
+.nav nav a:hover{color:var(--ink);background:var(--surface2)}
+.nav .cta{color:#fff!important;background:var(--blue)}
+@media (prefers-color-scheme:dark){.nav .cta{color:#0a0f1e!important}}
+@media(max-width:640px){.nav nav a:not(.cta){display:none}.brand span.name{font-size:16px}}
+
+/* Hero */
+.hero{padding:72px 0 64px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--blue-soft);color:var(--blue-ink);font-weight:700;font-size:13.5px;padding:7px 13px;border-radius:999px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none}
+h1{font-family:"Libre Franklin",sans-serif;font-size:clamp(44px,7vw,76px);line-height:1.02;letter-spacing:-.035em;margin:22px 0 8px}
+.role{font-family:"Libre Franklin",sans-serif;font-size:clamp(22px,3.4vw,32px);font-weight:600;color:var(--blue-ink);letter-spacing:-.02em;margin:0 0 18px}
+.lede{font-size:18.5px;color:var(--muted);max-width:34em;margin:0 0 30px}
+.lede strong{color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 22px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-family:inherit;color:var(--ink);transition:transform .15s ease,border-color .15s ease}
+.btn:hover{transform:translateY(-1px);border-color:var(--blue)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+@media (prefers-color-scheme:dark){.btn.primary{color:#0a0f1e}}
+.hero-links{margin-top:26px;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px}
+.hero-links a{color:var(--muted);font-weight:600;text-decoration:none;padding:8px 2px;min-height:36px;display:inline-flex;align-items:center;gap:7px}
+.hero-links a:hover{color:var(--blue-ink);text-decoration:underline;text-underline-offset:4px}
+
+.profile-card{background:var(--code-bg);color:var(--code-ink);border-radius:var(--radius);padding:26px 26px 22px;box-shadow:var(--shadow);font-family:"IBM Plex Mono",monospace;font-size:14.5px;line-height:1.75;overflow-x:auto}
+.profile-card .dots{display:flex;gap:7px;margin-bottom:18px}
+.profile-card .dots i{width:11px;height:11px;border-radius:50%;background:#33477a}
+.profile-card .dots i:first-child{background:#e0655f}.profile-card .dots i:nth-child(2){background:#e3b341}.profile-card .dots i:nth-child(3){background:#3fb68b}
+.pc-k{color:#8fb0ff}.pc-s{color:#ffd9a0}.pc-p{color:#7d90bd}
+.profile-card pre{margin:0;font:inherit;white-space:pre-wrap;word-break:break-word}
+@media(max-width:880px){.hero{grid-template-columns:1fr;padding:48px 0 44px;gap:36px}}
+
+/* Sections */
+section{padding:56px 0}
+.sec-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+h2{font-family:"Libre Franklin",sans-serif;font-size:clamp(30px,4.5vw,42px);letter-spacing:-.03em;margin:0}
+.sec-sub{color:var(--muted);font-size:17px;max-width:44em;margin:6px 0 30px}
+
+/* Filters */
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 26px}
+.chip{min-height:40px;padding:8px 17px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:600 15px "Public Sans",sans-serif;cursor:pointer}
+.chip:hover{color:var(--ink);border-color:var(--blue)}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+@media (prefers-color-scheme:dark){.chip[aria-pressed="true"]{color:#0a0f1e}}
+
+/* Projects */
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;transition:border-color .15s ease,transform .15s ease}
+.card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.card.featured{grid-column:1/-1;display:grid;grid-template-columns:1.05fr .95fr;gap:34px;padding:34px}
+.card[hidden]{display:none}
+.card .kind{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.card h3{font-family:"Libre Franklin",sans-serif;font-size:26px;letter-spacing:-.02em;margin:0 0 10px}
+.card.featured h3{font-size:32px}
+.card p{color:var(--muted);margin:0 0 16px;font-size:16px}
+.card ul{margin:0 0 20px;padding:0;list-style:none}
+.card ul li{padding:5px 0 5px 24px;position:relative;color:var(--muted);font-size:15.5px}
+.card ul li::before{content:"";position:absolute;left:2px;top:14px;width:8px;height:8px;border-radius:2px;background:var(--blue)}
+.card ul li strong{color:var(--ink);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:auto 0 20px;padding-top:4px}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:500;background:var(--surface2);border:1px solid var(--line);padding:4px 10px;border-radius:7px}
+.card-links{display:flex;flex-wrap:wrap;gap:10px}
+.card-links a{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:9px 16px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--line)}
+.card-links a:hover{border-color:var(--blue);color:var(--blue-ink)}
+.card-links a.solid{background:var(--blue);border-color:var(--blue);color:#fff}
+@media (prefers-color-scheme:dark){.card-links a.solid{color:#0a0f1e}}
+
+/* Schematic visuals (illustrations, not screenshots) */
+.visual{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:22px;align-self:center}
+.visual figcaption{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);margin-top:14px;text-align:center}
+figure.visual{margin:0}
+.schema{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.node{background:var(--surface);border:1.5px solid var(--blue);border-radius:10px;padding:10px 8px;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;line-height:1.35}
+.node small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:3px}
+.node.alt{border-color:var(--teal)}
+.node.warm{border-color:var(--amber)}
+@media(max-width:880px){
+  .projects{grid-template-columns:1fr}
+  .card.featured{grid-template-columns:1fr;padding:28px}
+}
+@media(max-width:430px){.schema{grid-template-columns:1fr 1fr}.card{padding:22px}}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.skill-group{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.skill-group h3{font-family:"Libre Franklin",sans-serif;font-size:19px;margin:0 0 6px;letter-spacing:-.01em}
+.skill-group p{color:var(--muted);font-size:15px;margin:0 0 16px}
+.skill-group .tags{margin:0}
+@media(max-width:880px){.skills{grid-template-columns:1fr}}
+
+/* Strengths / about */
+.strengths{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.strength{padding:26px 26px 6px 0}
+.strength+.strength{border-left:1px solid var(--line);padding-left:26px}
+.strength .num{font-family:"IBM Plex Mono",monospace;color:var(--blue-ink);font-weight:600;font-size:14px}
+.strength h3{font-family:"Libre Franklin",sans-serif;font-size:20px;margin:8px 0 8px;letter-spacing:-.01em}
+.strength p{color:var(--muted);font-size:15.5px;margin:0 0 20px}
+@media(max-width:880px){.strengths{grid-template-columns:1fr}.strength{padding-right:0}.strength+.strength{border-left:none;border-top:1px solid var(--line);padding-left:0}}
+
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:start}
+.about p{color:var(--muted);font-size:17px;margin:0 0 16px}
+.about p strong{color:var(--ink)}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px 24px}
+.facts div{display:flex;justify-content:space-between;gap:18px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.facts div:last-child{border-bottom:none}
+.facts dt{color:var(--muted);font-weight:600;flex:none}
+.facts dd{margin:0;font-weight:600;text-align:right}
+@media(max-width:880px){.about{grid-template-columns:1fr;gap:28px}}
+
+/* Contact */
+.contact{background:var(--code-bg);color:#eef2ff;border-radius:24px;padding:52px 44px;text-align:center;margin-bottom:64px}
+.contact h2{color:#fff}
+.contact p{color:#b9c6e4;font-size:17.5px;max-width:36em;margin:14px auto 30px}
+.contact .actions{justify-content:center}
+.contact .btn{background:transparent;border-color:#3a4f82;color:#eef2ff}
+.contact .btn.primary{background:#fff;border-color:#fff;color:#0e1730}
+.copy-row{margin-top:20px;font-size:15px;color:#b9c6e4;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.copy-btn{background:none;border:1px solid #3a4f82;color:#eef2ff;border-radius:9px;min-height:40px;padding:8px 15px;font:600 14.5px "Public Sans",sans-serif;cursor:pointer}
+.copy-btn:hover{border-color:#8fb0ff}
+@media(max-width:640px){.contact{padding:40px 22px}}
+
+footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--muted);font-size:14.5px}
+.foot{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;justify-content:space-between}
+.foot a{color:var(--muted);font-weight:600;text-decoration:none;padding:8px 2px;min-height:36px;display:inline-flex;align-items:center}
+.foot a:hover{color:var(--blue-ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Arghya Ghosh — home">
+      <span class="mark" aria-hidden="true">AG</span><span class="name">Arghya Ghosh</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a class="cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div>
+      <span class="badge"><i aria-hidden="true"></i>Open to junior software engineering roles</span>
+      <h1>Arghya Ghosh</h1>
+      <p class="role">Backend-focused software engineer</p>
+      <p class="lede">I build web applications with <strong>Python and Django</strong>, backed by well-modelled
+        relational data — from a pharmacy management system handling prescriptions, inventory, and insurance,
+        to apps built on real open data. I care about clean schemas, sensible authentication, and shipping
+        things people can actually open and use.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">View my projects</a>
+        <a class="btn" href="https://github.com/1o3d" target="_blank" rel="noopener">GitHub&nbsp;↗</a>
+      </div>
+      <div class="hero-links">
+        <a href="mailto:ghosharghya111@gmail.com">✉ ghosharghya111@gmail.com</a>
+        <a href="https://www.linkedin.com/in/arghya-ghosh1" target="_blank" rel="noopener">LinkedIn&nbsp;↗</a>
+      </div>
+    </div>
+    <div class="profile-card" aria-label="Profile summary in code form">
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <pre><span class="pc-k">developer</span> <span class="pc-p">=</span> {
+  <span class="pc-s">"name"</span><span class="pc-p">:</span> <span class="pc-s">"Arghya Ghosh"</span>,
+  <span class="pc-s">"focus"</span><span class="pc-p">:</span> <span class="pc-s">"backend web development"</span>,
+  <span class="pc-s">"stack"</span><span class="pc-p">:</span> [<span class="pc-s">"Python"</span>, <span class="pc-s">"Django"</span>,
+            <span class="pc-s">"JavaScript"</span>, <span class="pc-s">"SQL"</span>, <span class="pc-s">"C"</span>],
+  <span class="pc-s">"strengths"</span><span class="pc-p">:</span> [<span class="pc-s">"data modelling"</span>,
+                <span class="pc-s">"auth &amp; roles"</span>,
+                <span class="pc-s">"shipping live demos"</span>],
+  <span class="pc-s">"looking_for"</span><span class="pc-p">:</span> <span class="pc-s">"junior SWE role"</span>
+}</pre>
+    </div>
+  </div>
+
+  <!-- Projects -->
+  <section id="projects" aria-labelledby="projects-h">
+    <div class="sec-head"><h2 id="projects-h">Projects</h2></div>
+    <p class="sec-sub">Selected work from my GitHub — a database-heavy Django system, a deployed JavaScript app,
+      and projects built on real-world data.</p>
+
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All projects</button>
+      <button class="chip" type="button" data-filter="backend" aria-pressed="false">Backend</button>
+      <button class="chip" type="button" data-filter="frontend" aria-pressed="false">Frontend</button>
+      <button class="chip" type="button" data-filter="data" aria-pressed="false">Data</button>
+    </div>
+
+    <div class="projects" id="project-grid">
+
+      <article class="card featured" data-cats="backend data">
+        <div>
+          <p class="kind">Featured · Django · Database design</p>
+          <h3>Healthcare Pharmacy System</h3>
+          <p>A full pharmacy management web application, built as a database course final project (Fall 2024).
+            It models the day-to-day operations of a pharmacy across three kinds of users, each with their own
+            role-specific pages after login.</p>
+          <ul>
+            <li><strong>Customers, healthcare reps &amp; distributors</strong> — separate accounts and views per role</li>
+            <li><strong>Medications &amp; inventory</strong> tracked alongside prescriptions and orders</li>
+            <li><strong>Insurance and allergy records</strong> tied to each customer, so orders can be checked against them</li>
+            <li><strong>Relational schema first</strong> — the data model is the core of the project, documented in the README</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">HTML</span></div>
+          <div class="card-links">
+            <a class="solid" href="https://github.com/1o3d/Healthcare-Project" target="_blank" rel="noopener">View on GitHub&nbsp;↗</a>
+          </div>
+        </div>
+        <figure class="visual" aria-label="Schematic of the pharmacy system's data model">
+          <div class="schema" aria-hidden="true">
+            <div class="node">Customer<small>insurance · allergies</small></div>
+            <div class="node alt">Prescription<small>orders</small></div>
+            <div class="node warm">Medication<small>inventory</small></div>
+            <div class="node alt">Healthcare Rep<small>role pages</small></div>
+            <div class="node">Distributor<small>supply</small></div>
+            <div class="node warm">Order<small>fulfilment</small></div>
+          </div>
+          <figcaption>Core entities in the data model</figcaption>
+        </figure>
+      </article>
+
+      <article class="card" data-cats="frontend">
+        <p class="kind">JavaScript · Deployed live</p>
+        <h3>Timer App</h3>
+        <p>A browser-based timer built in JavaScript and deployed on Netlify — a small, focused tool that
+          is live on the web rather than sitting in a folder.</p>
+        <ul>
+          <li><strong>Live deployment</strong> — shipped to Netlify, not just committed</li>
+          <li><strong>Vanilla JavaScript</strong> UI with no framework overhead</li>
+        </ul>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Netlify</span></div>
+        <div class="card-links">
+          <a href="https://github.com/1o3d/TimerApp" target="_blank" rel="noopener">View on GitHub&nbsp;↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-cats="backend data">
+        <p class="kind">Django · Open data</p>
+        <h3>Calgary Historic Locations</h3>
+        <p>A Django web app exploring Calgary's historic places, built on real data from the City of Calgary's
+          Open Data Portal instead of placeholder content.</p>
+        <ul>
+          <li><strong>Real public dataset</strong> — worked with the city's open data as the source of truth</li>
+          <li><strong>Django backend</strong> serving browsable location records</li>
+        </ul>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">Open Data</span><span class="tag">SQLite</span></div>
+        <div class="card-links">
+          <a href="https://github.com/1o3d/Pet" target="_blank" rel="noopener">View on GitHub&nbsp;↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-cats="backend">
+        <p class="kind">Python · Authentication</p>
+        <h3>Login &amp; Registration System</h3>
+        <p>A Python project focused on the fundamentals every web app needs: user registration, login, and
+          account handling, built end to end.</p>
+        <ul>
+          <li><strong>Full auth flow</strong> — sign-up, sign-in, and session handling</li>
+          <li><strong>Foundation work</strong> that carries into role-based apps like the pharmacy system</li>
+        </ul>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">Auth</span></div>
+        <div class="card-links">
+          <a href="https://github.com/1o3d/login_and_register" target="_blank" rel="noopener">View on GitHub&nbsp;↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-cats="backend data">
+        <p class="kind">Web · Databases</p>
+        <h3>Database Read/Write Tester</h3>
+        <p>A small web page built to test database reads and writes directly — a hands-on way to verify how
+          an application layer talks to its database.</p>
+        <ul>
+          <li><strong>Direct CRUD testing</strong> against a live database</li>
+          <li><strong>Debugging mindset</strong> — isolate the data layer and prove it works</li>
+        </ul>
+        <div class="tags"><span class="tag">Web</span><span class="tag">SQL</span><span class="tag">CRUD</span></div>
+        <div class="card-links">
+          <a href="https://github.com/1o3d/propro" target="_blank" rel="noopener">View on GitHub&nbsp;↗</a>
+        </div>
+      </article>
+
+    </div>
+    <p id="filter-status" class="mono" style="color:var(--muted);font-size:14px;margin:18px 0 0" aria-live="polite"></p>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="sec-head"><h2 id="skills-h">Skills</h2></div>
+    <p class="sec-sub">The stack behind the projects above — strongest on the backend, comfortable across the full web layer.</p>
+    <div class="skills">
+      <div class="skill-group">
+        <h3>Backend</h3>
+        <p>Server-side application logic, authentication, and role-based access.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">C</span><span class="tag">Auth &amp; sessions</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>Data</h3>
+        <p>Designing relational schemas and working with real datasets.</p>
+        <div class="tags"><span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">Data modelling</span><span class="tag">Open data</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>Frontend &amp; shipping</h3>
+        <p>Interfaces people can use, and getting projects deployed.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Git &amp; GitHub</span><span class="tag">Netlify</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How I work -->
+  <section aria-labelledby="work-h">
+    <div class="sec-head"><h2 id="work-h">How I build</h2></div>
+    <p class="sec-sub">Three habits that show up across my projects.</p>
+    <div class="strengths">
+      <div class="strength">
+        <span class="num">01</span>
+        <h3>Model the data first</h3>
+        <p>The pharmacy system started from its entities and relationships — customers, prescriptions,
+          inventory, insurance — and the application followed from a schema that made sense.</p>
+      </div>
+      <div class="strength">
+        <span class="num">02</span>
+        <h3>Use real data</h3>
+        <p>Wherever possible I build on actual datasets, like Calgary's Open Data Portal, so the edge cases
+          are real ones rather than invented examples.</p>
+      </div>
+      <div class="strength">
+        <span class="num">03</span>
+        <h3>Ship something openable</h3>
+        <p>A deployed link beats a folder of code. Timer App is live on Netlify, and every project here
+          links straight to its source on GitHub.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" aria-labelledby="about-h">
+    <div class="sec-head"><h2 id="about-h">About</h2></div>
+    <div class="about">
+      <div>
+        <p>I'm an <strong>early-career software engineer</strong> looking for a junior role where I can grow
+          as a backend developer. Most of my work so far sits in the Python/Django ecosystem, with JavaScript
+          on the frontend and C from systems coursework.</p>
+        <p>The thread through my projects is <strong>data-backed web applications</strong>: modelling a domain
+          properly, giving different users the right access, and presenting real records through a usable
+          interface. I'm actively applying and would love to talk about how that fits your team.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Focus</dt><dd>Backend web development</dd></div>
+        <div><dt>Core stack</dt><dd>Python · Django · SQL</dd></div>
+        <div><dt>Also</dt><dd>JavaScript · HTML/CSS · C</dd></div>
+        <div><dt>Looking for</dt><dd>Junior software engineer roles</dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/1o3d" target="_blank" rel="noopener" style="color:var(--blue-ink)">github.com/1o3d</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" aria-labelledby="contact-h" style="padding-top:8px">
+    <div class="contact">
+      <h2 id="contact-h">Let's talk</h2>
+      <p>I'm applying for junior software engineering roles now. The fastest way to reach me is email —
+        I read everything that comes in.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:ghosharghya111@gmail.com?subject=Software%20engineering%20opportunity">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/arghya-ghosh1" target="_blank" rel="noopener">LinkedIn&nbsp;↗</a>
+        <a class="btn" href="https://github.com/1o3d" target="_blank" rel="noopener">GitHub&nbsp;↗</a>
+      </div>
+      <div class="copy-row">
+        <span class="mono">ghosharghya111@gmail.com</span>
+        <button class="copy-btn" type="button" id="copy-email">Copy email</button>
+        <span id="copy-status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> Arghya Ghosh</span>
+    <span>
+      <a href="https://github.com/1o3d" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/arghya-ghosh1" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:ghosharghya111@gmail.com">Email</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Project filtering
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#project-grid .card'));
+  var status = document.getElementById('filter-status');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var f = chip.getAttribute('data-filter');
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      var shown = 0;
+      cards.forEach(function(card){
+        var match = f === 'all' || (card.getAttribute('data-cats') || '').split(' ').indexOf(f) !== -1;
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      status.textContent = f === 'all' ? '' : 'Showing ' + shown + ' ' + f + ' project' + (shown === 1 ? '' : 's') + '.';
+    });
+  });
+
+  // Copy email
+  var btn = document.getElementById('copy-email');
+  var copyStatus = document.getElementById('copy-status');
+  btn.addEventListener('click', function(){
+    var email = 'ghosharghya111@gmail.com';
+    function done(ok){
+      copyStatus.textContent = ok ? 'Copied ✓' : 'Copy failed — the address is above.';
+      setTimeout(function(){ copyStatus.textContent = ''; }, 3000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(function(){ done(true); }, function(){ done(false); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = email; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { done(document.execCommand('copy')); } catch(e){ done(false); }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
